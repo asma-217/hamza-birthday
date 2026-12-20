@@ -1,0 +1,570 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hamza's 21st Birthday</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(circle at center, #292319, #100e0b 60%, #050505);
+    color: #f5e8c8;
+    font-family: 'Montserrat', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 15px;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 490px;
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+/* BACKGROUND PARTICLES */
+
+.particle {
+    position: fixed;
+    color: #d6b66e;
+    pointer-events: none;
+    animation: float 6s infinite ease-in-out;
+    opacity: .5;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); opacity: .2; }
+    50% { transform: translateY(-30px); opacity: .9; }
+}
+
+/* ENVELOPE */
+
+.envelope {
+    padding: 60px 25px;
+    border: 1px solid #c6a45e;
+    background: linear-gradient(145deg,#211b12,#080807);
+    box-shadow: 0 0 60px #c9aa6833;
+    border-radius: 5px;
+    animation: fadeIn 1.5s ease;
+}
+
+.top-label {
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: #d2b477;
+}
+
+.seal {
+    width: 100px;
+    height: 100px;
+    margin: 40px auto;
+    border-radius: 50%;
+    background: radial-gradient(circle,#d3b16b,#71501f);
+    border: 2px solid #ead29b;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 42px;
+    color: white;
+    box-shadow: 0 0 30px #d6b66e66;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 10px #d6b66e44; }
+    to { box-shadow: 0 0 35px #d6b66eaa; }
+}
+
+.envelope h1 {
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 47px;
+    font-weight: 400;
+    margin-bottom: 12px;
+}
+
+.envelope p {
+    color: #c9aa68;
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+button {
+    padding: 16px 32px;
+    margin-top: 35px;
+    border: 1px solid #d1b16e;
+    background: linear-gradient(135deg,#d8bd80,#a77c37);
+    color: #17120a;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: .4s;
+}
+
+button:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 25px #d6b66e88;
+}
+
+/* INVITATION CARD */
+
+.invitation {
+    display: none;
+    padding: 45px 25px;
+    background: linear-gradient(145deg,#211b12,#080807);
+    border: 1px solid #c9aa68;
+    outline: 1px solid #c9aa6844;
+    outline-offset: 8px;
+    box-shadow: 0 0 65px #c9aa6833;
+    animation: reveal 1.6s ease forwards;
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(.94);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.small-title {
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: #d2b477;
+}
+
+.ornament {
+    color: #d2b477;
+    font-size: 20px;
+    margin: 23px 0;
+}
+
+/* BIG CLASSY NUMBER */
+
+.number {
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 125px;
+    line-height: 1;
+    font-weight: 300;
+    background: linear-gradient(
+        135deg,
+        #fff0bd,
+        #c9a052,
+        #fff1c7,
+        #98702d
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 5px 35px #d5b56b22;
+}
+
+.years {
+    font-size: 10px;
+    letter-spacing: 8px;
+    color: #d4b474;
+    margin-top: 8px;
+}
+
+.invitation h1 {
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 58px;
+    font-weight: 400;
+    color: #f4e5c3;
+    margin-top: 20px;
+}
+
+.invitation h2 {
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 28px;
+    font-weight: 400;
+    letter-spacing: 4px;
+    color: #d4b474;
+}
+
+.description {
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 20px;
+    line-height: 1.7;
+    color: #e3d8c2;
+    margin: 25px auto;
+    max-width: 330px;
+}
+
+/* CELEBRATION TEXT - ALWAYS VISIBLE */
+
+.celebrate-text {
+    color: #e2c17b;
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 27px;
+    font-style: italic;
+    margin: 28px 0;
+    animation: softGlow 3s infinite alternate;
+}
+
+@keyframes softGlow {
+    from { text-shadow: 0 0 5px #c9aa6833; }
+    to { text-shadow: 0 0 20px #d6b66e99; }
+}
+
+.divider {
+    height: 1px;
+    width: 75%;
+    margin: 28px auto;
+    background: linear-gradient(90deg,transparent,#c9aa68,transparent);
+}
+
+/* DETAILS */
+
+.details-title {
+    color: #d4b474;
+    font-size: 10px;
+    letter-spacing: 5px;
+    margin-bottom: 18px;
+}
+
+.details {
+    font-size: 12px;
+    line-height: 2.8;
+    color: #e9dfca;
+    letter-spacing: 1px;
+}
+
+.details span {
+    color: #d6b66e;
+    margin-right: 8px;
+}
+
+/* PERSONAL MESSAGE */
+
+.message-box {
+    padding: 22px 12px;
+    border: 1px solid #8e713b66;
+    margin-top: 25px;
+    background: #c9aa6809;
+}
+
+.message-title {
+    color: #d6b66e;
+    letter-spacing: 3px;
+    font-size: 9px;
+    margin-bottom: 15px;
+}
+
+.personal-message {
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 21px;
+    line-height: 1.6;
+    color: #f0e3c8;
+}
+
+.signature {
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 19px;
+    color: #d6b66e;
+    font-style: italic;
+    margin-top: 15px;
+}
+
+.footer {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #d6b66e;
+    margin-top: 30px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* CONFETTI */
+
+.confetti {
+    position: fixed;
+    top: -20px;
+    z-index: 100;
+    pointer-events: none;
+    color: #e8cb7b;
+    animation: fall 4s linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+@media(max-width:400px) {
+    .number { font-size: 105px; }
+    .invitation h1 { font-size: 48px; }
+    .invitation { padding: 35px 17px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- FIRST SCREEN -->
+
+    <section class="envelope" id="envelope">
+
+        <p class="top-label">A SPECIAL MOMENT AWAITS</p>
+
+        <div class="seal">H</div>
+
+        <h1>To Someone Special</h1>
+
+        <p>AN INVITATION MADE WITH LOVE</p>
+
+        <button onclick="openInvitation()">
+            OPEN YOUR INVITATION ✨
+        </button>
+
+        <p style="margin-top:25px;font-size:9px;letter-spacing:2px;">
+            ♪ TURN YOUR SOUND ON
+        </p>
+
+    </section>
+
+
+    <!-- BIRTHDAY INVITATION -->
+
+    <section class="invitation" id="invitation">
+
+        <p class="small-title">
+            YOU ARE CORDIALLY INVITED TO CELEBRATE
+        </p>
+
+        <div class="ornament">✦ ───── ✦ ───── ✦</div>
+
+        <div class="number">21</div>
+
+        <p class="years">YEARS OF GREATNESS</p>
+
+        <h1>Hamza</h1>
+
+        <h2>Birthday Celebration</h2>
+
+        <div class="ornament">✧</div>
+
+        <p class="description">
+            A new chapter, another beautiful year,
+            and a special celebration.
+            Come make unforgettable memories with us.
+        </p>
+
+        <!-- ALWAYS VISIBLE -->
+
+        <p class="celebrate-text">
+            Let's Celebrate With Hamza ♡
+        </p>
+
+        <div class="divider"></div>
+
+        <p class="details-title">THE CELEBRATION</p>
+
+        <div class="details">
+            <p><span>✧</span> 21 DECEMBER</p>
+            <p><span>✧</span> NOUR BAKERY</p>
+            <p><span>✧</span> DRARIA</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- PERSONAL MESSAGE FROM YOU -->
+
+        <div class="message-box">
+
+            <p class="message-title">A LITTLE MESSAGE FOR YOU</p>
+
+            <p class="personal-message">
+                To my dear brother Hamza,
+
+                May your 21st year be filled with happiness,
+                success, laughter and beautiful memories.
+                You deserve all the best things in life.
+                I'm so lucky to have you as my brother.
+
+                Happy Birthday! ❤️
+            </p>
+
+            <p class="signature">With all my love ♡</p>
+
+        </div>
+
+        <div class="ornament">✦ ───── ✦ ───── ✦</div>
+
+        <p class="footer">
+            YOUR PRESENCE MAKES THIS DAY SPECIAL
+        </p>
+
+    </section>
+
+</div>
+
+
+<script>
+
+/* BACKGROUND PARTICLES */
+
+for(let i=0; i<40; i++) {
+
+    const p = document.createElement("div");
+
+    p.className = "particle";
+    p.innerHTML = "✦";
+
+    p.style.left = Math.random()*100 + "vw";
+    p.style.top = Math.random()*100 + "vh";
+    p.style.fontSize = (8+Math.random()*12) + "px";
+    p.style.animationDelay = Math.random()*5 + "s";
+
+    document.body.appendChild(p);
+}
+
+
+/* BIRTHDAY MUSIC */
+
+function playBirthdaySound() {
+
+    const AudioContext =
+        window.AudioContext || window.webkitAudioContext;
+
+    if(!AudioContext) return;
+
+    const audio = new AudioContext();
+
+    const melody = [
+        [523.25, 0],
+        [523.25, 0.35],
+        [587.33, 0.7],
+        [523.25, 1.05],
+        [698.46, 1.4],
+        [659.25, 1.8],
+        [523.25, 2.5],
+        [523.25, 2.85],
+        [587.33, 3.2],
+        [523.25, 3.55],
+        [783.99, 3.9],
+        [698.46, 4.3]
+    ];
+
+    melody.forEach(([frequency, delay], index) => {
+
+        const oscillator = audio.createOscillator();
+        const volume = audio.createGain();
+
+        oscillator.type = "sine";
+        oscillator.frequency.value = frequency;
+
+        const start = audio.currentTime + delay;
+
+        volume.gain.setValueAtTime(0.001, start);
+        volume.gain.linearRampToValueAtTime(0.12, start + 0.08);
+        volume.gain.exponentialRampToValueAtTime(
+            0.001,
+            start + 0.6
+        );
+
+        oscillator.connect(volume);
+        volume.connect(audio.destination);
+
+        oscillator.start(start);
+        oscillator.stop(start + 0.65);
+
+    });
+
+    // Spoken birthday greeting after the musical intro
+
+    if ("speechSynthesis" in window) {
+
+        window.speechSynthesis.cancel();
+
+        const greeting = new SpeechSynthesisUtterance(
+            "Happy birthday, Hamza!"
+        );
+
+        greeting.rate = 0.85;
+        greeting.pitch = 1.15;
+        greeting.volume = 1;
+
+        setTimeout(() => {
+            window.speechSynthesis.speak(greeting);
+        }, 1800);
+    }
+
+}
+
+
+/* OPEN INVITATION */
+
+function openInvitation() {
+
+    document.getElementById("envelope").style.display = "none";
+
+    document.getElementById("invitation").style.display = "block";
+
+    // Start music and spoken greeting
+    playBirthdaySound();
+
+    // Golden confetti when the invitation opens
+    createConfetti();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+/* CONFETTI ANIMATION */
+
+function createConfetti() {
+
+    for(let i=0; i<100; i++) {
+
+        const star = document.createElement("div");
+
+        star.className = "confetti";
+        star.innerHTML = Math.random() > 0.5 ? "✦" : "✧";
+
+        star.style.left = Math.random()*100 + "vw";
+        star.style.fontSize = (10+Math.random()*15) + "px";
+        star.style.animationDuration = (2+Math.random()*3) + "s";
+
+        document.body.appendChild(star);
+
+        setTimeout(() => {
+            star.remove();
+        }, 5000);
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
